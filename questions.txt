@@ -1,0 +1,6 @@
+TF|Java is a programming language.|True|Java is a popular programming language.
+MCQ|Which keyword creates a child class?|implements|extends|import|package|B|The keyword extends makes a class inherit from a parent class.
+TF|The sun is a star.|True|The sun is a star.
+TF|The sun is a star.|True|The sun is a star.
+TF|Fahmi is a handsome guy in UM|True|
+MCQ|AKU JALAN ..............|PELAN-PELAN|LAJU-LAJU|PADU|SLOW|A|ni lirik lagu boi
