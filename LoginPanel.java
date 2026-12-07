@@ -3,7 +3,7 @@ package smartquiztutor;
 import javax.swing.*;
 import java.awt.*;
 
-// Login screen (blue theme) with Register
+// Login screen with Register
 public class LoginPanel extends JPanel {
 
     private DataManager dm;
@@ -17,68 +17,41 @@ public class LoginPanel extends JPanel {
         this.dm = dm;
         this.app = app;
 
-        setLayout(new BorderLayout());
-
-        // ----- Blue header band -----
-        JLabel title = new JLabel("Smart Quiz & Study Tutor", SwingConstants.CENTER);
-        title.setFont(new Font("Arial", Font.BOLD, 28));
-        title.setForeground(Color.WHITE);
-        JLabel subtitle = new JLabel("Learn, practise and get AI explanations",
-                SwingConstants.CENTER);
-        subtitle.setForeground(Color.WHITE);
-
-        JPanel header = new JPanel(new GridLayout(2, 1, 0, 4));
-        header.setBackground(MainAppGUI.BLUE);
-        header.setBorder(BorderFactory.createEmptyBorder(25, 10, 25, 10));
-        header.add(title);
-        header.add(subtitle);
-        add(header, BorderLayout.NORTH);
-
-        // ----- Login card in the middle -----
-        JPanel card = new JPanel(new GridBagLayout());
-        card.setBackground(Color.WHITE);
-        card.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(180, 200, 225), 1),
-                BorderFactory.createEmptyBorder(20, 30, 20, 30)));
-
+        setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
         c.insets = new Insets(8, 8, 8, 8);
 
-        JLabel loginTitle = new JLabel("Please log in", SwingConstants.CENTER);
-        loginTitle.setFont(new Font("Arial", Font.BOLD, 20));
-        loginTitle.setForeground(MainAppGUI.BLUE);
+        JLabel title = new JLabel("Smart Quiz & Study Tutor", SwingConstants.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 26));
         c.gridx = 0; c.gridy = 0; c.gridwidth = 2;
-        card.add(loginTitle, c);
+        add(title, c);
+
+        c.gridy = 1;
+        add(new JLabel("Please log in", SwingConstants.CENTER), c);
 
         c.gridwidth = 1;
-        c.gridy = 1; c.gridx = 0;
-        card.add(new JLabel("User ID:"), c);
-        c.gridx = 1;
-        card.add(userIdField, c);
-
         c.gridy = 2; c.gridx = 0;
-        card.add(new JLabel("Password:"), c);
+        add(new JLabel("User ID:"), c);
         c.gridx = 1;
-        card.add(passwordField, c);
+        add(userIdField, c);
+
+        c.gridy = 3; c.gridx = 0;
+        add(new JLabel("Password:"), c);
+        c.gridx = 1;
+        add(passwordField, c);
 
         JButton loginButton = new JButton("Login");
-        loginButton.setPreferredSize(new Dimension(200, 36));
-        c.gridy = 3; c.gridx = 0; c.gridwidth = 2;
-        card.add(loginButton, c);
+        c.gridy = 4; c.gridx = 0; c.gridwidth = 2;
+        add(loginButton, c);
 
         JButton registerButton = new JButton("Register (new student)");
-        registerButton.setPreferredSize(new Dimension(200, 36));
-        c.gridy = 4;
-        card.add(registerButton, c);
-
-        messageLabel.setForeground(MainAppGUI.RED);
-        messageLabel.setHorizontalAlignment(SwingConstants.CENTER);
         c.gridy = 5;
-        card.add(messageLabel, c);
+        add(registerButton, c);
 
-        JPanel centre = new JPanel(new GridBagLayout());   // keeps the card in the middle
-        centre.add(card);
-        add(centre, BorderLayout.CENTER);
+        messageLabel.setForeground(Color.RED);
+        messageLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        c.gridy = 6;
+        add(messageLabel, c);
 
         // Click the button OR press Enter in the password box
         loginButton.addActionListener(e -> doLogin());
@@ -98,7 +71,7 @@ public class LoginPanel extends JPanel {
             passwordField.setText("");
             app.showDashboard(user);                 // open the right dashboard
         } catch (InvalidInputException ex) {
-            messageLabel.setForeground(MainAppGUI.RED);
+            messageLabel.setForeground(Color.RED);
             messageLabel.setText(ex.getMessage());   // show the error, no crash
             passwordField.setText("");
         }
@@ -129,10 +102,10 @@ public class LoginPanel extends JPanel {
             dm.addUser(new Student(idField.getText().trim(), nameField.getText().trim()),
                     new String(passField.getPassword()));
             dm.saveUsers();                          // save to users.txt right away
-            messageLabel.setForeground(MainAppGUI.GREEN);
+            messageLabel.setForeground(new Color(0, 130, 0));
             messageLabel.setText("Account created. You can log in now.");
         } catch (InvalidInputException ex) {
-            messageLabel.setForeground(MainAppGUI.RED);
+            messageLabel.setForeground(Color.RED);
             messageLabel.setText(ex.getMessage());
         }
     }
