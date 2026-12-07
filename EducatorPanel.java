@@ -3,7 +3,7 @@ package smartquiztutor;
 import javax.swing.*;
 import java.awt.*;
 
-// Educator dashboard (blue theme): Add Question, View Scores, Generate Report
+// Educator dashboard: Add Question, View Scores, Generate Report
 public class EducatorPanel extends JPanel {
 
     private DataManager dm;
@@ -32,19 +32,14 @@ public class EducatorPanel extends JPanel {
         this.app = app;
 
         setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
+        setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
 
-        // Top: blue header band with heading + welcome
+        // Top: heading + welcome
         JLabel heading = new JLabel(educator.getDashboardTitle(), SwingConstants.CENTER);
         heading.setFont(new Font("Arial", Font.BOLD, 24));
-        heading.setForeground(Color.WHITE);
         JLabel welcome = new JLabel("Welcome, " + educator.getName()
                 + " (" + educator.getDepartment() + ")", SwingConstants.CENTER);
-        welcome.setForeground(Color.WHITE);
-
         JPanel topPanel = new JPanel(new GridLayout(2, 1));
-        topPanel.setBackground(MainAppGUI.BLUE);
-        topPanel.setBorder(BorderFactory.createEmptyBorder(12, 10, 12, 10));
         topPanel.add(heading);
         topPanel.add(welcome);
 
@@ -58,13 +53,8 @@ public class EducatorPanel extends JPanel {
             }
         });
 
-        JPanel centrePanel = new JPanel(new BorderLayout());
-        centrePanel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 20));
-        centrePanel.add(tabs, BorderLayout.CENTER);
-
         // Bottom: logout
         JButton logoutButton = new JButton("Logout");
-        logoutButton.setPreferredSize(new Dimension(150, 34));
         logoutButton.addActionListener(e -> {
             dm.saveAll();                    // save, then back to the login screen
             app.showLogin();
@@ -73,7 +63,7 @@ public class EducatorPanel extends JPanel {
         bottomPanel.add(logoutButton);
 
         add(topPanel, BorderLayout.NORTH);
-        add(centrePanel, BorderLayout.CENTER);
+        add(tabs, BorderLayout.CENTER);
         add(bottomPanel, BorderLayout.SOUTH);
     }
 
@@ -95,7 +85,6 @@ public class EducatorPanel extends JPanel {
         addRow(form, c, 7, "Explanation:", explanationField);
 
         JButton addButton = new JButton("Add Question");
-        addButton.setPreferredSize(new Dimension(160, 34));
         c.gridx = 1; c.gridy = 8;
         form.add(addButton, c);
 
@@ -154,11 +143,11 @@ public class EducatorPanel extends JPanel {
             dm.addQuestion(q);        // may throw InvalidInputException
             dm.saveQuestions();       // save to questions.txt right away
 
-            messageLabel.setForeground(MainAppGUI.GREEN);
+            messageLabel.setForeground(new Color(0, 130, 0));
             messageLabel.setText("Question added. Total questions: " + dm.getQuestionCount());
             clearForm();
         } catch (InvalidInputException ex) {
-            messageLabel.setForeground(MainAppGUI.RED);
+            messageLabel.setForeground(Color.RED);
             messageLabel.setText(ex.getMessage());   // show the error, no crash
         }
     }
